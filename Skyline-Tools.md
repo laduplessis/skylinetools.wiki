@@ -2,7 +2,7 @@ This is a package of useful utilities and distributions to use with skyline mode
 
 ## Package contents
 
-- TreeSlicer
+- [TreeSlicer](TreeSlicer)
 - Ornstein-Uhlenbeck smoothing prior
 
 ## Installation
