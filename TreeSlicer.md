@@ -10,4 +10,4 @@ The tool was developed to be used with the BDSKY package and it also works with 
 4. Estimating change-point times of rates as dates (times of major transitions).
 5. Forcing the same change-point _**dates**_ over multiple trees with different most recent sampling dates (hierarchical model).
 
-_Many (but not all) of these examples are possible using only the base BDSKY package as well, but with TreeSlicer the XML specification is more straightforward and readable. By directly calculating anchor times on a tree instead of relying on the user to calculate it, the probability of accidentally introducing errors is decreased._
+_Many (but not all) of these examples are possible using only the base BDSKY/BDMM package as well, but with TreeSlicer the XML specification is more straightforward and readable. By directly calculating anchor times on a tree instead of relying on the user to calculate it, the probability of accidentally introducing errors is decreased._
