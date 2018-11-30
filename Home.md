@@ -15,4 +15,4 @@ If you use TreeSlicer in any of your XML files please add a link to this reposit
 
 ## License
 
-This package is distributed under the GNU General Public Licence version 3
+This package is distributed under the GNU General Public Licence version 3.
