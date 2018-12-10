@@ -1,3 +1,5 @@
+# TreeSlicer
+
 TreeSlicer is a tool that is used to access dates/times along a tree in the BEAST2 XML file. It can be used to track the age (height) of the oldest sample or the tMRCA of a tree (so-called anchor times), and divide the time between the anchor time and the present into equidistant intervals. TreeSlicer can also convert input dates to heights on a tree (time from the present to the date). In addition, all TreeSlicer objects can be logged either as heights or as dates.
 
 The tool was developed to be used with the BDSKY package and it also works with BDMM (thanks to the similarities between the BDSKY and BDMM interfaces). TreeSlicer is model-independent and can therefore also be used in other contexts - a TreeSlicer object is a RealParameter, so it can be substituted for any real-valued vector in a BEAST2 XML file.
