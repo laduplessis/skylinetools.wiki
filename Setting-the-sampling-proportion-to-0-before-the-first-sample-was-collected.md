@@ -2,7 +2,7 @@
 
 ![Sampling proportion 0 before oldest sample](images/SamplingProp2.png)
 
-In this example we set the sampling proportion (or sampling rate) to 0 during the period from the origin until the first sample is collected. 
+In this example we set the sampling proportion (or sampling rate) to 0 during the period from the origin until the first sample is collected. Thus, the sampling proportion is 0 between t_0 and t_1 (x_1) and constant between t_1 and t_2 (x_2).
 
 ## Why do this?
 Usually no sampling effort was made until (or shortly before) the first sample was collected. For example, in infectious disease outbreaks, there is often a period of cryptic transmission before the outbreak is detected. 
