@@ -1,8 +1,9 @@
 # Setting the sampling proportion to 0 before the first sample was collected
 
+In this example we set the sampling proportion (or sampling rate) to 0 during the period from the origin until the first sample is collected. Thus, the sampling proportion is 0 between t<sub>0</sub> and t<sub>1</sub> (x<sub>1</sub>) and constant between t<sub>1</sub> and t<sub>2</sub> (x<sub>2</sub>).
+
 ![Sampling proportion 0 before oldest sample](images/SamplingProp2.png)
 
-In this example we set the sampling proportion (or sampling rate) to 0 during the period from the origin until the first sample is collected. Thus, the sampling proportion is 0 between t<sub>0</sub> and t<sub>1</sub> (x<sub>1</sub>) and constant between t<sub>1</sub> and t<sub>2</sub> (x<sub>2</sub>).
 
 ## Why do this?
 Usually no sampling effort was made until (or shortly before) the first sample was collected. For example, in infectious disease outbreaks, there is often a period of cryptic transmission before the outbreak is detected. 
@@ -85,5 +86,4 @@ With TreeSlicer, we set `<samplingRateChangeTimes>` to a TreeSlicer object, and 
 Simply change the model to `<samplingRateChangeTimes spec="TreeSlicer" id="SamplingTreeSlice" tree="@Tree" dimension="5" stop="oldestsample" includeLast="true"/>` to add 3 equidistant shifts (shown below). Without TreeSlicer, you would need to calculate 38/4 = 9.5 and then change the model to: `<samplingRateChangeTimes spec="RealParameter" value="0 9.5 19 28.5 38.0000001"/>`. Again, it is easy to see how this becomes tedious and makes it easy to introduce errors when the month and day of sampling times are known. 
 
 ![Sampling proportion 0 before oldest sample (5 total shifts)](images/SamplingProp5.png)
-
 
