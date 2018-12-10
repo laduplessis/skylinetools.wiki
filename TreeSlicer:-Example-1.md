@@ -1,6 +1,6 @@
 # Setting the sampling proportion to 0 before the first sample was collected
 
-In this example we set the sampling proportion (or sampling rate) to 0 during the period from the origin until the first sample is collected. Thus, the sampling proportion is 0 between t<sub>0</sub> and t<sub>1</sub> (x<sub>1</sub>) and constant between t<sub>1</sub> and t<sub>2</sub> (x<sub>2</sub>).
+In this example we set the sampling proportion (or sampling rate) to 0 during the period from the origin until the first sample is collected. Thus, the sampling proportion is 0 between t<sub>0</sub> and t<sub>1</sub> (slice x<sub>1</sub>) and constant between t<sub>1</sub> and t<sub>2</sub> (slice x<sub>2</sub>).
 
 ![Sampling proportion 0 before oldest sample](images/SamplingProp2.png)
 
