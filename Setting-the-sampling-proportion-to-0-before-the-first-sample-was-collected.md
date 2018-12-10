@@ -72,6 +72,8 @@ With TreeSlicer, we set `<samplingRateChangeTimes>` to a TreeSlicer object, and 
 
 **Note:** We still have to set `reverseTimeArrays`, set the first element of the sampling proportion to 0 and use `Slice` or `ExcludablePrior` to ensure the prior probability is not evaluated at 0.
 
+**Note:** The dimension of TreeSlicer is the number of slices the tree is divided into, which is always equal to the dimension of the parameter (in this case the sampling proportion), or one more than the number of shifts. 
+
 
 ### So why use TreeSlicer?
 
@@ -80,9 +82,8 @@ With TreeSlicer, we set `<samplingRateChangeTimes>` to a TreeSlicer object, and 
 - **Ease of use:** With TreeSlicer there is no need to calculate the time between the most recent and the oldest sample. It's easy enough in this example (1994 - 1956 = 38). But suppose the most recent sample was from 24 March 2013, and the oldest sample from 29 February 2000. To calculate the time between them you first have to convert the dates to years (with a fraction) and then subtract. In doing so you also have to account for 2000 being a leap-year and ensure that you are doing the calculation in exactly the same way as BEAST2. This can easily become very tedious when it has to be done for several datasets and it is very easy to introduce errors. (In fact it is nearly impossible not to introduce some round-off errors). 
 
 - **Add more change-point times:** With TreeSlicer it is a simple matter to add multiple change-point times between the time of the oldest sample and the most recent sample. 
-Simply change the model to `<samplingRateChangeTimes spec="TreeSlicer" id="SamplingTreeSlice" tree="@Tree" dimension="5" stop="oldestsample" includeLast="true"/>` to add 4 more shifts (shown below). Without TreeSlicer, you would need to calculate 38/4 = 9.5 and then change the model to: `<samplingRateChangeTimes spec="RealParameter" value="0 9.5 19 28.5 38.0000001"/>`. Again, it is easy to see how this becomes tedious and makes it easy to introduce errors when the month and day of sampling times are known.
+Simply change the model to `<samplingRateChangeTimes spec="TreeSlicer" id="SamplingTreeSlice" tree="@Tree" dimension="5" stop="oldestsample" includeLast="true"/>` to add 3 equidistant shifts (shown below). Without TreeSlicer, you would need to calculate 38/4 = 9.5 and then change the model to: `<samplingRateChangeTimes spec="RealParameter" value="0 9.5 19 28.5 38.0000001"/>`. Again, it is easy to see how this becomes tedious and makes it easy to introduce errors when the month and day of sampling times are known. 
 
 ![Sampling proportion 0 before oldest sample (5 total shifts)](images/SamplingProp5.png)
-
 
 
