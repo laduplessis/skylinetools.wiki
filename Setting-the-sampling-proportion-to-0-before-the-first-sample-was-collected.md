@@ -21,7 +21,7 @@ Example file: []()
 
 ```
 
-![Sampling proportion 0 before oldest sample](images/SamplingProp2.pdf)
+![Sampling proportion 0 before oldest sample](images/SamplingProp2.png)
 
 
 ```xml
