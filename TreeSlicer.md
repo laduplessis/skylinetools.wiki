@@ -4,7 +4,7 @@ The tool was developed to be used with the BDSKY package and it also works with 
 
 ## Examples
 
-1. [Setting the sampling proportion (or sampling rate) to 0 before the first sample was collected, or during periods when no sampling effort was made](TreeSlicer:-Example-1).
+1. [Setting the sampling proportion (or sampling rate) to 0 before the first sample was collected, or during periods when no sampling effort was made](TreeSlicer%3A-Example-1).
 2. Setting change-point times for a rate (e.g. reproductive rate or birth-rate) at equally spaced times between the tMRCA and the present. This avoids a situation where multiple change-point times are placed on the origin branch, which is uninformative and leads to bad mixing.
 3. Specifying change-point times for rates as dates, instead of time from the present/origin. This makes it easier to estimate weekly/monthly/yearly rates or to fix change-point times to the dates of known events.
 4. Estimating change-point times of rates as dates (times of major transitions).
