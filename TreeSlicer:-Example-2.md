@@ -63,3 +63,19 @@ If we had set `includeLast` to `true` in the TreeSlicer object, there would be a
 
 **TODO:** The `stop` and `includeLast` inputs need to be renamed in the next release because these names are confusing!!
 
+We can also log the TreeSlicer object, 
+
+```xml 
+<log idref="ReTreeSlice"/>
+```
+
+which will record the time between the present and the reproductive number change-point times (heights on the tree) in the log file. Alternatively, we can directly log the dates of the change-point times with `TreeSliceDateLogger`, 
+
+```xml
+<log spec="TreeSliceDateLogger" treeSlice="@ReTreeSlice"/>
+```
+
+These times are needed to calculate marginal posterior distribution of the reproductive number at specific times, since the change-point times change with the tMRCA, which is one of the model parameters. (Actually, since change-point times are equally-spaced between the tRMCA and the present, only the tMRCA is needed to calculate the marginal posterior distribution).
+
+
+
