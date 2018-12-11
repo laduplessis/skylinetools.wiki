@@ -12,4 +12,27 @@ The default behaviour of BDSKY is to place change-point times at equally spaced 
 
 ![Equidistant change-point times between the origin and the present](images/ReEquidistantOrigin5.png)
 
-For most applications this is sufficient. However, when the origin branch is longer than one of the intervals, a change-point time will be placed on the origin branch (as below). This is problematic, because there is no information to identify rate-changes on the origin branch, which can cause problems with convergence and result in biased estimates.
+For most applications this is sufficient. However, when the origin branch is longer than one of the intervals, a change-point time will be placed on the origin branch (as below). This is problematic, because there is no information to identify rate-changes on the origin branch. Therefore, in some cases, equidistant change-point times between the origin and the present can cause problems with convergence and result in biased estimates.
+
+![Equidistant change-point times between the origin and the present](images/ReEquidistantOriginLong5.png)
+
+## Without TreeSlicer
+It is **not possible** to set equidistant change-point times between the _**tMRCA**_ and the present using just BDSKY, without also fixing the tree. 
+
+The closest alternative is to condition the likelihood on the tMRCA of the tree, instead of the origin of the outbreak (by setting the option `conditionOnRoot`). 
+
+```xml
+<distribution id="BirthDeathSkySerial" 
+              spec="beast.evolution.speciation.BirthDeathSkylineModel" 
+              tree="@Tree"
+              reproductiveNumber="@reproductiveNumber" 
+              becomeUninfectiousRate="@becomeUninfectiousRate" 
+              samplingProportion="@samplingProportion" 
+              conditionOnRoot="true"/>
+```
+
+![Equidistant change-point times between the origin and the present](images/ReEquidistantRootCondition5.png)
+
+
+## With TreeSlicer
+
