@@ -75,6 +75,19 @@ With TreeSlicer, we set `<samplingRateChangeTimes>` to a TreeSlicer object, and 
 
 **Note:** The dimension of TreeSlicer is the number of slices the tree is divided into, which is always equal to the dimension of the parameter (in this case the sampling proportion), or one more than the number of shifts. 
 
+We can also log the TreeSlicer object, 
+
+```xml 
+<log idref="SamplingTreeSlice"/>
+```
+
+which will record the time between the present and the sampling proportion change-point times (heights on the tree) in the log file. Alternatively, we can directly log the dates of the change-point times with `TreeSliceDateLogger`, 
+
+```xml
+<log spec="TreeSliceDateLogger" treeSlice="@SamplingTreeSlice"/>
+```
+
+Unless tip dates are sampled this is not very useful in this scenario, because the sampling times are constant, and thus the change-point times are also constant. Thus, every sample in the log-file will be identical.
 
 ### So why use TreeSlicer?
 
@@ -86,4 +99,3 @@ With TreeSlicer, we set `<samplingRateChangeTimes>` to a TreeSlicer object, and 
 Simply change the model to `<samplingRateChangeTimes spec="TreeSlicer" id="SamplingTreeSlice" tree="@Tree" dimension="5" stop="oldestsample" includeLast="true"/>` to add 3 equidistant shifts (shown below). Without TreeSlicer, you would need to calculate 38/4 = 9.5 and then change the model to: `<samplingRateChangeTimes spec="RealParameter" value="0 9.5 19 28.5 38.0000001"/>`. Again, it is easy to see how this becomes tedious and makes it easy to introduce errors when the month and day of sampling times are known. 
 
 ![Sampling proportion 0 before oldest sample (5 total shifts)](images/SamplingProp5.png)
-
