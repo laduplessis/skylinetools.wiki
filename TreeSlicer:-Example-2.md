@@ -1,0 +1,15 @@
+# Setting change-point times at equally spaced intervals between the tMRCA and the present
+
+In this example we set change-point times to be equally spaced between the tMRCA and the most recent sample (the present, as in the figure below. This is usually used for the effective reproductive number (R<sub>e</sub>) or the birthrate. Thus, shifts in the R<sub>e</sub> are placed at equidistant intervals between the tMRCA and the present (t<sub>1</sub>-t<sub>4</sub>), i.e. the time between the tMRCA (1924) and t<sub>1</sub> (1938) is the same as the time between each of the other shifts (e.g. t<sub>2</sub> and t<sub>3</sub>, 1952-1966). Thus, only the first interval (between t<sub>0</sub> and t<sub>1</sub> is longer than the others, because it incorporates the origin branch). 
+
+![Equidistant change-point times between the tMRCA and the present](images/ReEquidistant5.png)
+
+Keep in mind that the time of the origin represents the start of the outbreak, which is in general older than the tMRCA of the sampled tree. (In methods based on the Kingman coalescent the origin is not estimated and the process stops at the tMRCA).
+
+## Why do this? 
+
+The default behaviour of BDSKY is to place change-point times at equally spaced intervals between the _**origin**_ and the present, as below.
+
+![Equidistant change-point times between the origin and the present](images/ReEquidistantOrigin5.png)
+
+For most applications this is sufficient. However, when the origin branch is longer than one of the intervals, a change-point time will be placed on the origin branch (as below). This is problematic, because there is no information to identify rate-changes on the origin branch, which can cause problems with convergence and result in biased estimates.
