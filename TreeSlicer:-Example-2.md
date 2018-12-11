@@ -47,7 +47,8 @@ With TreeSlicer, we set <birthRateChangeTimes> to a TreeSlicer object, and expli
               becomeUninfectiousRate="@becomeUninfectiousRate"
               samplingProportion="@samplingProportion"
               origin="@origin">
-    <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree" dimension="5" stop="tmrca" includeLast="false"/>
+    <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree"
+                          dimension="5" stop="tmrca" includeLast="false"/>
     <reverseTimeArrays spec="BooleanParameter" value="true false false false false false"/>
 </distribution>
 ```
