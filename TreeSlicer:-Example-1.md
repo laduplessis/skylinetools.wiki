@@ -28,9 +28,9 @@ It is possible to achieve this result without using TreeSlicer. Change the birth
 </distribution>
 ```
 
-`<samplingRateChangeTimes>` is a `RealParameter` (vector of doubles), which is used to set the change-point times for the sampling proportion. Here we add a single change-point time at 38.0000001, which is just a little bit more than the time between the most recent sample (1994) and the oldest sample (1956). We also need to add a 0 for a reason I don't quite understand (anything else either throws an error or crashes BEAST2). 
+`samplingRateChangeTimes` is a `RealParameter` (vector of doubles), which is used to set the change-point times for the sampling proportion. Here we add a single change-point time at 38.0000001, which is just a little bit more than the time between the most recent sample (1994) and the oldest sample (1956). We also need to add a 0 for a reason I don't quite understand (anything else either throws an error or crashes BEAST2). 
 
-We also need to indicate to BDSKY that the sampling proportion change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `<reverseTimeArrays>` array. Sampling proportion change-point times are the third in the array (see BDSKY code/documentation), which is why the third element is set to `true`. (**Note:** since we are also inferring the origin of the tree, it is not possible to fix the change-point time to the time of the oldest sample without reversing the time array). 
+We also need to indicate to BDSKY that the sampling proportion change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `reverseTimeArrays` array. Sampling proportion change-point times are the third in the array (see BDSKY code/documentation), which is why the third element is set to `true`. (**Note:** since we are also inferring the origin of the tree, it is not possible to fix the change-point time to the time of the oldest sample without reversing the time array). 
 
 To actually set the first element of the sampling proportion to 0, we set its initial value to 0, where the sampling proportion parameter is declared (since we only operate on the sampling proportion with scale operators, 0 elements will always remain at 0):
 
@@ -53,7 +53,7 @@ This tells BEAST2 to select 1 element from `samplingProportion`, starting at ele
 
 ## With TreeSlicer
 
-With TreeSlicer, we set `<samplingRateChangeTimes>` to a TreeSlicer object, and explicitly tell it to add one change-point time at the time of the oldest sample:
+With TreeSlicer, we change `samplingRateChangeTimes` to a TreeSlicer object, and explicitly tell it to add one change-point time at the time of the oldest sample:
 
 ```xml
 
