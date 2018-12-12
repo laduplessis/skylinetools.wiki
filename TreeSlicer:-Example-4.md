@@ -92,8 +92,10 @@ Now add a prior on the change-point _**date**_:
 </prior>
 ```
 
-
-## Why use TreeSlicer?
-
+> **TODO:** Make it possible to estimate multiple change-point times. Since there is no ordered double vector in BEAST2, simply adding multiple change-point times won't work well, since the scale operators can change the order (it will work _eventually_, but it will mix poorly). It is also very complex to put different priors on different change-point times using excludable prior or slice.
 
 ### So why use TreeSlicer?
+
+- **Security:** With TreeSlicer, the change-point time is a part of the _**model**_ only, and is completely independent of the _**data**_. That means the sequencing data in the XML file can be changed, without needing to change the model specification, which makes the code more secure and general. Suppose we add a new sequence sampled at 1996. Without TreeSlicer, we would need to recompute the times between the most recent sample and the limits for the change-point time prior. With TreeSlicer, no changes need to be made, which means there are less opportunities to introduce errors. 
+
+- **Ease of use:** With TreeSlicer there is no need to calculate the time between the most recent sample and the change-point time prior parameters or the estimated time. It's easy enough in this example (1994 - 1980 = 14 etc.), but it can easily get more complex. In particular it will be easy to introduce errors in post-processing, because the estimated time always needs to be converted to a date, which requires knowing the (correct) date of the most recent sample.
