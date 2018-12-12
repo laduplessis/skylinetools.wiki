@@ -53,7 +53,8 @@ This tells BEAST2 to select 1 element from `reproductiveNumberChangeTime`, start
 Finally, it is possible to log the change-point time as a date using an `RPNCalculator`:
 
 ```xml
-<RPNcalculator id="ReChangeDateRPN" spec="beast.math.statistic.RPNcalculator" expression="1994 reproductiveNumberChangeTime -">
+<RPNcalculator id="ReChangeDateRPN" spec="beast.math.statistic.RPNcalculator" 
+               expression="1994 reproductiveNumberChangeTime -">
     <parameter idref="reproductiveNumberChangeTime"/>
 </RPNcalculator>
 ```
