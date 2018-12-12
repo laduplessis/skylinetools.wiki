@@ -53,6 +53,8 @@ This tells BEAST2 to select 1 element from `samplingProportion`, starting at ele
 
 ## With TreeSlicer
 
+**Example XML:** [dengue4_bdsky_equidistant5_treeslicer.xml](../examples/treeslicer/dengue4_bdsky_equidistant5_treeslicer.xml)
+
 With TreeSlicer, we change `samplingRateChangeTimes` to a TreeSlicer object, and explicitly tell it to add one change-point time at the time of the oldest sample:
 
 ```xml
