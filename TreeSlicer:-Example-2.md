@@ -37,7 +37,7 @@ Note that in this case the origin time is **not** estimated.
 
 
 ## With TreeSlicer
-With TreeSlicer, we set <birthRateChangeTimes> to a TreeSlicer object, and explicitly tell it to place the change-point times between the tMRCA and the present.
+With TreeSlicer, we change `birthRateChangeTimes` to a TreeSlicer object, and explicitly tell it to place the change-point times between the tMRCA and the present.
 
 ```xml
 <distribution id="BirthDeathSkySerial"
@@ -55,7 +55,7 @@ With TreeSlicer, we set <birthRateChangeTimes> to a TreeSlicer object, and expli
 
 ![Equidistant change-point times between the tMRCA and the present](images/ReEquidistant5.png)
 
-We also need to indicate to BDSKY that the reproductive number (or birth-rate) change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `<reverseTimeArrays>` array. Reproductive number (or birth-rate) change-point times are the first in the array (see BDSKY code/documentation), which is why the first element is set to `true`.
+We also need to indicate to BDSKY that the reproductive number (or birth-rate) change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `reverseTimeArrays` array. Reproductive number (or birth-rate) change-point times are the first in the array (see BDSKY code/documentation), which is why the first element is set to `true`.
 
 If we had set `includeLast` to `true` in the TreeSlicer object, there would be a change-point time on the tMRCA, as below. Convergence is generally better when `includeLast` is set to `false`.
 
