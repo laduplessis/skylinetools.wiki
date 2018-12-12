@@ -56,6 +56,8 @@ With TreeSlicer we change `birthRateChangeTimes` to a TreeSlicer object, and dir
 
 with an extra change-point date at the date of the most recent sample the result would be the identical. (TreeSlicer is smart enough to figure out that the last change-point date is the same as the most recent sampling date). 
 
+> **TODO:** Make it possible to enter character dates in different formats, e.g. 24-Jun-2013 or 2013/01/05 (currently only fractional years are supported). 
+
 ### So why use TreeSlicer?
 
 - **Security:** With TreeSlicer, the change-point times are part of the _**model**_ only, and are completely independent of the _**data**_. That means the sequencing data in the XML file can be changed, without needing to change the model specification, which makes the code more secure and general. Suppose we add a new sequence sampled at 1996. Without TreeSlicer, we would need to recompute the times between the most recent sample and the change-point dates (or else all the change-point dates will be shifted). With TreeSlicer, no changes need to be made, which means there are less opportunities to introduce errors. 
