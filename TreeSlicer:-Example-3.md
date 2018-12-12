@@ -20,7 +20,7 @@ It is possible to achieve this result without using TreeSlicer, by converting th
               samplingProportion="@samplingProportion" 
               origin="@origin">
     <birthRateChangeTimes spec="RealParameter" value="0.0 14.0 24.0 34.0 44.0"/>
-    <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false false"/>
+    <reverseTimeArrays spec="BooleanParameter" value="true false false false false false"/>
 </distribution>
 
 ```
@@ -41,7 +41,7 @@ With TreeSlicer we change `birthRateChangeTimes` to a TreeSlicer object, and dir
               origin="@origin">
     <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree" type="dates" 
                           dates="1950 1960 1970 1980"/>
-    <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false false"/>
+    <reverseTimeArrays spec="BooleanParameter" value="true false false false false false"/>
 </distribution>
 ```
 
