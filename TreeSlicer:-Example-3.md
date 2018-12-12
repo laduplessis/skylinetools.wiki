@@ -8,6 +8,9 @@ In this example we set the change-point times to specific dates (1950, 1960, 197
 There are situations where we know the date of specific events (such as the implementation of harm-reduction policies, increase in sampling effort or a geographic event) which are known to have an effect on the rates of the birth-death skyline model. In these cases where the change-point times are known _a prior_ it makes sense to fix the change-point times these dates. (In such a scenario simply using equidistantly spaced change-point times will result in the model calculating an average rate over the actual shift-time. Similarly, estimating the change-point date will increase uncertainty in the estimates of all other parameters). 
 
 ## Without TreeSlicer
+
+**Example XML:** [dengue4_bdsky_fixeddates.xml](../blob/master/examples/treeslicer/comparison/dengue4_bdsky_fixeddates.xml)
+
 It is possible to achieve this result without using TreeSlicer, by converting the dates to heights on the tree (time between the dates and the most recent sample). Thus, if the most recent sample was in 1994, and we want to introduce change-point times for the reproductive number at 1950, 1960, 1970 and 1980, change the birth-death skyline tree-prior to:
 
 ```xml
@@ -29,6 +32,9 @@ We also need to indicate to BDSKY that the reproductive number (or birth-rate) c
 
 
 ## With TreeSlicer
+
+**Example XML:** [dengue4_bdsky_fixeddates_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_fixeddates_treeslicer.xml)
+
 With TreeSlicer we change `birthRateChangeTimes` to a TreeSlicer object, and directly enter the change-point times as dates:
 
 ```xml
