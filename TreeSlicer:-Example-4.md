@@ -2,6 +2,8 @@
 
 In this example we are interested in estimating the time of a major transition. That is, we are estimating a single change-point time between the origin of the tree and the present. 
 
+![Estimating the time of a major transition](images/ReCSC.png)
+
 ## Why do this? 
 This is useful for testing hypotheses about times of major transitions, such as: 
 
@@ -76,7 +78,8 @@ Then change `birthRateChangeTimes` to a TreeSlicer object:
               becomeUninfectiousRate="@becomeUninfectiousRate" 
               samplingProportion="@samplingProportion" 
               origin="@origin">
-    <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree" dates="@reproductiveNumberChangeDate" type="dates"/>
+    <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree" 
+                          dates="@reproductiveNumberChangeDate" type="dates"/>
     <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false false"/>
 </distribution>
 ```
