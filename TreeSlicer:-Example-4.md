@@ -12,6 +12,9 @@ This is useful for testing hypotheses about times of major transitions, such as:
 - Did the speciation rate increase after the K-T extinction?
 
 ## Without TreeSlicer
+
+**Example XML:** [dengue4_bdsky_csc.xml](../blob/master/examples/treeslicer/comparison/dengue4_bdsky_csc.xml)
+
 It is possible to estimate the time of a single parameter shift using BDSKY. First, add the change-point times to the state:
 
 ```xml
@@ -62,6 +65,9 @@ Finally, it is possible to log the change-point time as a date using an `RPNCalc
 ```
 
 ## With TreeSlicer
+
+**Example XML:** [dengue4_bdsky_csc_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_csc_treeslicer.xml)
+
 With TreeSlicer it is possible to directly estimate the change-point time as a date, and place a prior on the date (without needing to select parts of the vector). First, add the change-point date to the state (initialised to 1970):
 
 ```xml
