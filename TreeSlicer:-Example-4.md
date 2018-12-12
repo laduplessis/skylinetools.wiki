@@ -60,6 +60,34 @@ Finally, it is possible to log the change-point time as a date using an `RPNCalc
 ```
 
 ## With TreeSlicer
+With TreeSlicer it is possible to directly estimate the change-point time as a date, and place a prior on the date (without needing to select parts of the vector). First, add the change-point date to the state (initialised to 1970):
+
+```xml
+<parameter id="reproductiveNumberChangeDate" name="stateNode" value="1970"/>
+```
+
+Then change `birthRateChangeTimes` to a TreeSlicer object: 
+
+```xml
+<distribution id="BirthDeathSkySerial" 
+              spec="beast.evolution.speciation.BirthDeathSkylineModel" 
+              tree="@Tree"
+              reproductiveNumber="@reproductiveNumber" 
+              becomeUninfectiousRate="@becomeUninfectiousRate" 
+              samplingProportion="@samplingProportion" 
+              origin="@origin">
+    <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree" dates="@reproductiveNumberChangeDate" type="dates"/>
+    <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false false"/>
+</distribution>
+```
+
+Now add a prior on the change-point _**date**_:
+
+```xml 
+<prior id="reproductiveNumberChangeDatePrior" name="distribution" x="@reproductiveNumberChangeDate">
+    <Uniform name="distr" upper="1980" lower="1960"/>
+</prior>
+```
 
 
 ## Why use TreeSlicer?
