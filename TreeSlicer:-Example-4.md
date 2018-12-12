@@ -38,7 +38,8 @@ We also need to indicate to BDSKY that the reproductive number (or birth-rate) c
 To set a prior on the change-point time we first have to select only the second element in the change-point times vector and then place a prior on it alone. This is because the prior probability is evaluated at every element of a vector, and we don't necessarily want to include 0 in our prior on the change-point height (meaning that the present, 1994 in this case, is included in the prior for the change-point date). To do this we can use `beast.core.util.Slice` or `ExcludablePrior` (can be found in `multitypetree.distributions` or `beast.math.distributions`). I prefer to use `Slice`, since it is part of the BEAST2 core and it involves less typing. First declare the slice somewhere in the XML file (not inside the MCMC object):
 
 ```xml
-<function spec="beast.core.util.Slice" id="reproductiveNumberChangeTimeSlice" arg="@reproductiveNumberChangeTime" index="1" count="1"/> 
+<function spec="beast.core.util.Slice" id="reproductiveNumberChangeTimeSlice" 
+          arg="@reproductiveNumberChangeTime" index="1" count="1"/> 
 ```
 
 This tells BEAST2 to select 1 element from `reproductiveNumberChangeTime`, starting at element 1 (`Slice` starts number at 0). Now we can place a prior on the change-point time, in this case we add a uniform prior between 1960 and 1980. Since the most recent sample is from 1994, the uniform prior is between 14 and 34 (note that the upper and lower limits reverse when switching from dates to heights):
@@ -47,6 +48,14 @@ This tells BEAST2 to select 1 element from `reproductiveNumberChangeTime`, start
 <prior id="reproductiveNumberChangeTimePrior" name="distribution" x="@reproductiveNumberChangeTimeSlice">
     <Uniform name="distr" upper="34" lower="14"/>
 </prior>
+```
+
+Finally, it is possible to log the change-point time as a date using an `RPNCalculator`:
+
+```xml
+<RPNcalculator id="ReChangeDateRPN" spec="beast.math.statistic.RPNcalculator" expression="1994 reproductiveNumberChangeTime -">
+    <parameter idref="reproductiveNumberChangeTime"/>
+</RPNcalculator>
 ```
 
 ## With TreeSlicer
