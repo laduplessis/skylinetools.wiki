@@ -5,14 +5,59 @@ In this example we set the change-point times to specific dates (1950, 1960, 197
 ![Change-point times at specific dates](images/ReFixedDates.png)
 
 ## Why do this? 
-There are times when we know the date of specific events (such as implementation of harm-reduction policies) or when 
-In these cases it makes sense to fix change-point times to specific dates.
-
+There are situations where we know the date of specific events (such as the implementation of harm-reduction policies, increase in sampling effort or a geographic event) which are known to have an effect on the rates of the birth-death skyline model. In these cases where the change-point times are known _a prior_ it makes sense to fix the change-point times these dates. (In such a scenario simply using equidistantly spaced change-point times will result in the model calculating an average rate over the actual shift-time. Similarly, estimating the change-point date will increase uncertainty in the estimates of all other parameters). 
 
 ## Without TreeSlicer
+It is possible to achieve this result without using TreeSlicer, by converting the dates to heights on the tree (time between the dates and the most recent sample). Thus, if the most recent sample was in 1994, and we want to introduce change-point times for the reproductive number at 1950, 1960, 1970 and 1980, change the birth-death skyline tree-prior to:
 
+```xml
+
+<distribution id="BirthDeathSkySerial" 
+              spec="beast.evolution.speciation.BirthDeathSkylineModel" 
+              tree="@Tree"
+              reproductiveNumber="@reproductiveNumber" 
+              becomeUninfectiousRate="@becomeUninfectiousRate" 
+              samplingProportion="@samplingProportion" 
+              origin="@origin">
+    <birthRateChangeTimes spec="RealParameter" value="0.0 14.0 24.0 34.0 44.0"/>
+    <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false false"/>
+</distribution>
+
+```
+
+We also need to indicate to BDSKY that the reproductive number (or birth-rate) change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `reverseTimeArrays` array. Reproductive number (or birth-rate) change-point times are the first in the array (see BDSKY code/documentation), which is why the first element is set to `true`.
 
 
 ## With TreeSlicer
+With TreeSlicer we change `birthRateChangeTimes` to a TreeSlicer object, and directly enter the change-point times as dates:
+
+```xml
+<distribution id="BirthDeathSkySerial" 
+              spec="beast.evolution.speciation.BirthDeathSkylineModel" 
+              tree="@Tree"
+              reproductiveNumber="@reproductiveNumber" 
+              becomeUninfectiousRate="@becomeUninfectiousRate" 
+              samplingProportion="@samplingProportion" 
+              origin="@origin">
+    <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree" type="dates" 
+                          dates="1950 1960 1970 1980"/>
+    <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false false"/>
+</distribution>
+```
+
+**Note:** We still have to set `reverseTimeArrays`.
+
+**Note:** In the specification above we _**only**_ entered the change-point times (one less than the dimension of the reproductive number parameter). Normally with BDSKY the change-point times vector needs to be (n+1) elements long for n change-point times (i.e. the same length as the parameter). If we had entered the change-point dates as, 
+
+```xml
+<birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice" tree="@Tree" type="dates" 
+                          dates="1950 1960 1970 1980 1994"/>
+``` 
+
+with an extra change-point date at the date of the most recent sample the result would be the identical. (TreeSlicer is smart enough to figure out that the last change-point date is the same as the most recent sampling date). 
 
 ### So why use TreeSlicer?
+
+- **Security:** With TreeSlicer, the change-point times are part of the _**model**_ only, and are completely independent of the _**data**_. That means the sequencing data in the XML file can be changed, without needing to change the model specification, which makes the code more secure and general. Suppose we add a new sequence sampled at 1996. Without TreeSlicer, we would need to recompute the times between the most recent sample and the change-point dates (or else all the change-point dates will be shifted). With TreeSlicer, no changes need to be made, which means there are less opportunities to introduce errors. 
+
+- **Ease of use:** With TreeSlicer there is no need to calculate the time between the most recent sample and the change-point dates. It's easy enough in this example (1994 - 1980 = 14 etc.). But suppose the most recent sample was from 24 March 2013, and the change-point date is 29 February 2000. To calculate the time between them you first have to convert the dates to years (with a fraction) and then subtract. In doing so you also have to account for 2000 being a leap-year and ensure that you are doing the calculation in exactly the same way as BEAST2. This can easily become very tedious when it has to be done for several datasets and it is very easy to introduce errors. (In fact it is nearly impossible not to introduce some round-off errors). 
