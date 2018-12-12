@@ -1,6 +1,6 @@
 # Estimating change-point times of rates as dates
 
-In this example we are interested in estimating the time of a major transition. That is, we are estimating a single change-point time between the origin of the tree and the present. 
+In this example we are interested in estimating the time of a major transition. That is, we are estimating a single change-point time between the origin of the tree and the present. We also wish to put a prior on the change-point time, restricting it to be between 1960 and 1980.
 
 ![Estimating the time of a major transition](images/ReCSC.png)
 
