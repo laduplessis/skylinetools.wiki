@@ -13,7 +13,7 @@ This is useful for testing hypotheses about times of major transitions, such as:
 It is possible to estimate the time of a single parameter shift using BDSKY. First, add the change-point times to the state:
 
 ```xml
-<parameter id="reproductiveNumberChangeTime" name="stateNode" dimension="1">0 24</parameter>
+<parameter id="reproductiveNumberChangeTime" name="stateNode" value="0 24"/>
 ```
 
 Note that this vector needs to be of length 2 for estimating 1 change-point time (BDSKY requires a 0 in the change-point times vector for a reason I don't quite understand). We initialise the change-point time to 1970 (the most recent sampling time is 1994, 1994-1970=24). 
