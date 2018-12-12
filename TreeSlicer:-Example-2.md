@@ -61,7 +61,7 @@ If we had set `includeLast` to `true` in the TreeSlicer object, there would be a
 
 ![Equidistant change-point times between the tMRCA and the present](images/ReEquidistantIncludeLast5.png)
 
-**TODO:** The `stop` and `includeLast` inputs need to be renamed in the next release because these names are confusing!!
+> **TODO:** The `stop` and `includeLast` inputs need to be renamed in the next release because these names are confusing!!
 
 We can also log the TreeSlicer object, 
 
