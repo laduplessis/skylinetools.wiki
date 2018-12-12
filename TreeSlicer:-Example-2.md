@@ -37,6 +37,9 @@ Note that in this case the origin time is **not** estimated.
 
 
 ## With TreeSlicer
+
+**Example XML:** [dengue4_bdsky_equidistant5_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_equidistant5_treeslicer.xml)
+
 With TreeSlicer, we change `birthRateChangeTimes` to a TreeSlicer object, and explicitly tell it to place the change-point times between the tMRCA and the present.
 
 ```xml
