@@ -13,6 +13,8 @@ With a small modification the examples below can be adapted to set the sampling 
 
 ## Without TreeSlicer
 
+**Example XML:** [dengue4_bdsky_equidistant5.xml](../blob/master/examples/treeslicer/comparison/dengue4_bdsky_equidistant5.xml)
+
 It is possible to achieve this result without using TreeSlicer. Change the birth-death skyline tree-prior to:
 
 ```xml
@@ -53,7 +55,7 @@ This tells BEAST2 to select 1 element from `samplingProportion`, starting at ele
 
 ## With TreeSlicer
 
-**Example XML:** [`dengue4_bdsky_equidistant5_treeslicer.xml`](../blob/master/examples/treeslicer/dengue4_bdsky_equidistant5_treeslicer.xml)
+**Example XML:** [dengue4_bdsky_equidistant5_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_equidistant5_treeslicer.xml)
 
 With TreeSlicer, we change `samplingRateChangeTimes` to a TreeSlicer object, and explicitly tell it to add one change-point time at the time of the oldest sample:
 
