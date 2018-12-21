@@ -1,4 +1,4 @@
 ## Skyline Tools
 
-- [Home](Home.md)
-- [TreeSlicer](TreeSlicer.md)
+- [Home](Home)
+- [TreeSlicer](TreeSlicer)
