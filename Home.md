@@ -9,10 +9,21 @@ This is a package of useful utilities and distributions to use with skyline mode
 
 ## Installation
 
+To install Skyline Tools:
+
+1. Download and install [BEAST2](www.beast2.org).
+2. Launch the BEAUti application distributed with BEAST.
+3. From the File menu select "Manage Packages".
+4. Click the "Package repositories" button at the bottom of the Package Manager dialog box.
+5. Select "Add URL" and enter the following URL: `https://laduplessis.github.io/skylinetools/package.xml`.
+7. Click the "Done" button, then select "skylinetools" from the list of packages.
+8. Click the "Install/Upgrade" button. Once installation is complete, XML files using SkylineTools can be run from BEAST2.
+
+
 ## Citation
 
 If you use TreeSlicer in any of your XML files please add a link to this repository.
 
 ## License
 
-This package is distributed under the GNU General Public Licence version 3.
+This package is distributed under the GNU General Public Licence version 3, which is contained in this directory in the file named COPYING.
