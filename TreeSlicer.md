@@ -15,7 +15,7 @@ Thanks to the similarities between the BDSKY and BDMM interfaces TreeSlicer work
 2. [Setting change-point times for a rate (e.g. reproductive rate or birth-rate) at equally spaced times between the tMRCA and the present](TreeSlicer%3A-Example-2). This avoids a situation where multiple change-point times are placed on the origin branch, which is unidentifiable and leads to bad mixing.
 3. [Specifying change-point times for rates as dates, instead of time from the present/origin](TreeSlicer%3A-Example-3). This makes it easier to estimate weekly/monthly/yearly rates or to fix change-point times to the dates of known events.
 4. [Estimating change-point times of rates as dates](TreeSlicer%3A-Example-4) (times of major transitions).
-5. Estimating the same change-point _**dates**_ over multiple trees, with different most recent sampling dates.
-6. Forcing the same change-point _**dates**_ over multiple trees with different most recent sampling dates (hierarchical model).
+5. Estimating the same change-point _**dates**_ over multiple trees, with different most recent sampling dates (joint analysis).
+6. Forcing the same change-point _**dates**_ over multiple trees with different most recent sampling dates (joint analysis).
 
-_Many (but not all) of these examples are possible using only the base BDSKY/BDMM package as well, but with TreeSlicer the XML specification is more straightforward and readable. It also reduces the chance of errors by directly calculating times on a tree, instead of relying on the user to do it (thus separating the _**model**_ from the _**data**_)._
+_Many (but not all) of these examples are possible using only the base BDSKY/BDMM package as well (as detailed in the examples), but with TreeSlicer the XML specification is more straightforward and readable. It also reduces the chance of errors by directly calculating times on a tree, instead of relying on the user to do it (thus separating the _**model**_ from the _**data**_)._
