@@ -25,7 +25,7 @@ With TreeSlicer it is possible to directly estimate the change-point time as a d
 
 Then change `birthRateChangeTimes` to a TreeSlicer object for both trees: 
 
-```
+```xml
 <!-- Treeprior on tree 1 -->
 <distribution id="BirthDeathSkySerial.C1" 
               spec="beast.evolution.speciation.BirthDeathSkylineModel" 
