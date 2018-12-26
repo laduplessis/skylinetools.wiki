@@ -9,9 +9,7 @@ This may be the case when analysisng an HIV epidemic with multiple co-circulatin
 
 ## Without TreeSlicer
 
-This may be possible without using TreeSlicer by making use of multiple `RPNCalculators` to transform the estimated date to a height on each of the trees. Since the trees do not generally all have the same most recent sample, a separate `RPNCalculator` is needed for each tree, which makes it very easy to introduce errors, especially when the data are modified in any way (since the most recent dates of each tree is now part of the model, and not restricted to the data). 
-
-However, this may actually not be possible (I did not bother to check), because of BDSKY's requirement that every tree's change-point times include 0. It is possible estimate a change-point time with a vector such as _(0, t)_, but when this vector needs to be shifted for multiple trees, the first element of the vector will not be 0 anymore, and BEAST2 would likely crash because of inconsistencies (negative change-point times or change-point time vectors not including 0). This idiosyncracy means that it is probably not possible to jointly estimate a single change-point time for multiple trees using BDSKY alone.
+This may be possible without using TreeSlicer by making use of multiple `RPNCalculators` to transform the estimated date to a height on each of the trees. Since the trees do not generally all have the same most recent sample, a separate `RPNCalculator` is needed for each tree, which makes it very easy to introduce errors, especially when the data are modified in any way (since the most recent dates of each tree is now part of the model, and not restricted to the data). Because of BDSKY's idiosyncracy of requiring the change-point times to always include 0, each `RPNCalculators` would have to multiply by the vector (0,1) as well, in addition to performing a shift. 
 
 ## With TreeSlicer
 
