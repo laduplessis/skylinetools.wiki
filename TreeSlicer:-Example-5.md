@@ -1,4 +1,4 @@
-# Estimating the same change-point dates over multiple trees
+# Estimating the same change-point dates across multiple trees
 
 In this example we are interested in estimating the time of a major transition, using sequences from more than one tree as input. That is, we believe that an event independent of the trees caused a shift in one of the rates at some point in the past. 
 
