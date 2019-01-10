@@ -71,7 +71,8 @@ This can be avoided by replacing the `dates` attribute of the `TreeSlicer` objec
 
 ```xml
 <birthRateChangeTimes spec="TreeDateSlicer" id="ReTreeSlice" tree="@Tree">
-    <dates spec="DateParser" dates="01-Jan-1950 30-Jun-1960 23-Apr-1970 31-Dec-1980" format="dd-MMM-yyyy"/>
+    <dates spec="DateParser" format="dd-MMM-yyyy"
+           dates="01-Jan-1950 30-Jun-1960 23-Apr-1970 31-Dec-1980"/>
 </birthRateChangeTimes>
 ```
 
