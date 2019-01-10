@@ -6,10 +6,10 @@ In this example we set the sampling proportion (or sampling rate) to 0 during th
 
 
 ## Why do this?
-Usually no sampling effort was made until (or shortly before) the first sample was collected. For example, in infectious disease outbreaks, there is often a period of cryptic transmission before the outbreak is detected. 
-By default, BDSKY assumes a constant (or at least non-zero) sampling proportion from the origin to the present. During periods where no sampling effort was made, setting a non-zero sampling rate in the model will result in biasing estimates of other model parameters.
+Usually no sampling effort was made until (or shortly before) the first sample was collected. For example, in infectious disease outbreaks, there is often a period of cryptic transmission before an outbreak is detected. 
+By default, BDSKY assumes a constant (or at least non-zero) sampling proportion between the origin (start of the epidemic) and the present. During periods where no sampling effort was made, setting a non-zero sampling rate in the model results in biased estimates of other model parameters.
 
-With a small modification the examples below can be adapted to set the sampling proportion to 0 during other periods when no sampling effort was made (e.g. seasonal influenza where samples are only collected during winter months).
+With a small modification the examples below can be adapted to set the sampling proportion to 0 during further periods when no sampling effort was made (e.g. seasonal influenza where samples are only collected during winter months).
 
 ## Without TreeSlicer
 
@@ -30,9 +30,9 @@ It is possible to achieve this result without using TreeSlicer. Change the birth
 </distribution>
 ```
 
-`samplingRateChangeTimes` is a `RealParameter` (vector of doubles), which is used to set the change-point times for the sampling proportion. Here we add a single change-point time at 38.0000001, which is just a little bit more than the time between the most recent sample (1994) and the oldest sample (1956). We also need to add a 0 for a reason I don't quite understand (anything else either throws an error or crashes BEAST2). 
+`samplingRateChangeTimes` is a `RealParameter` (vector of floating point numbers), which is used to set the change-point times for the sampling proportion. Here we add a single change-point time at 38.0000001, which is just a little bit more than the time between the most recent sample (1994) and the oldest sample (1956). We also need to add a 0 for a reason I don't quite understand (anything else either throws an error or causes BEAST2 to crash). 
 
-We also need to indicate to BDSKY that the sampling proportion change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `reverseTimeArrays` array. Sampling proportion change-point times are the third in the array (see BDSKY code/documentation), which is why the third element is set to `true`. (**Note:** since we are also inferring the origin of the tree, it is not possible to fix the change-point time to the time of the oldest sample without reversing the time array). 
+We also need to indicate to BDSKY that the sampling proportion change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `reverseTimeArrays` array. Sampling proportion change-point times are the third in the array (see BDSKY code/documentation), which is why the third element is set to `true`. (**Note:** since we are also inferring the origin of the epidemic, the time between the origin and the oldest sample keeps changing as the MCMC chain samples the origin. Hence, it is not possible to fix the change-point time to the time of the oldest sample without reversing the time array). 
 
 To actually set the first element of the sampling proportion to 0, we set its initial value to 0, where the sampling proportion parameter is declared (since we only operate on the sampling proportion with scale operators, 0 elements will always remain at 0):
 
@@ -40,7 +40,7 @@ To actually set the first element of the sampling proportion to 0, we set its in
 <parameter id="samplingProportion" name="stateNode" lower="0.0" upper="1.0">0 0.01</parameter>
 ```
 
-There is one problem left. The prior probability is evaluated at the value of every element in the sampling proportion parameter vector. This is usually not an issue, but many distributions are not defined at 0. To get around this we can use `beast.core.util.Slice` or `ExcludablePrior` (can be found in `multitypetree.distributions` or `beast.math.distributions`). I prefer to use `Slice`, since it is part of the BEAST2 core and it involves less typing. First declare the slice somewhere in the XML file (not inside the MCMC object):
+There is one problem left. The prior probability is evaluated at the value of every element in the sampling proportion parameter vector. This is usually not an issue (although it is somewhat inelegant to add a prior density on a fixed parameter, it doesn't affect the result of the MCMC analysis), but many distributions are not defined at 0. To get around this we can use `beast.core.util.Slice` or `ExcludablePrior` (can be found in `multitypetree.distributions` or `beast.math.distributions`). I prefer to use `Slice`, since it is part of the BEAST2 core and it involves less typing when the parameter changes through time. First declare the slice somewhere in the XML file (not inside the MCMC object):
 
 ```xml
 <function spec="beast.core.util.Slice" id="samplingProportionSlice" arg="@samplingProportion" index="1" count="1"/> 
@@ -69,7 +69,7 @@ With TreeSlicer, we change `samplingRateChangeTimes` to a TreeSlicer object, and
               samplingProportion="@samplingProportion"
               origin="@origin">    
     <samplingRateChangeTimes spec="TreeSlicer" id="SamplingTreeSlice" tree="@Tree" 
-                             dimension="2" stop="oldestsample" includeLast="true"/>
+                             dimension="2" to="oldestsample" inclusive="true"/>
     <reverseTimeArrays spec="BooleanParameter" value="false false true false false false"/>
 </distribution>
 
