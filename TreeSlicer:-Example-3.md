@@ -5,7 +5,7 @@ In this example we set the change-point times to specific dates (1950, 1960, 197
 ![Change-point times at specific dates](images/ReFixedDates.png)
 
 ## Why do this? 
-There are situations where we know the date of specific events (such as the implementation of harm-reduction policies, increase in sampling effort or a geographic event) which are known to have an effect on the rates of the birth-death skyline model. In these cases where the change-point times are known _a prior_ it makes sense to fix the change-point times these dates. (In such a scenario simply using equidistantly spaced change-point times will result in the model calculating an average rate over the actual shift-time. Similarly, estimating the change-point date will increase uncertainty in the estimates of all other parameters). 
+There are situations where we know the date of specific events (such as the implementation of harm-reduction policies, increases in sampling efforts or a geographic event) which are known to have an effect on the rates of the birth-death skyline model. In such cases where the change-point times are known _a priori_ it makes sense to fix the change-point times these dates. (In such a scenario simply using equidistantly spaced change-point times will result in the model calculating an average rate across the true shift-time. Similarly, estimating the change-point date will increase uncertainty in the estimates of all other parameters). 
 
 ## Without TreeSlicer
 
@@ -28,7 +28,7 @@ It is possible to achieve this result without using TreeSlicer, by converting th
 
 ```
 
-We also need to indicate to BDSKY that the reproductive number (or birth-rate) change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). Measuring the change-point time from the origin would mean that the change-point times won't be fixed at specific dates because the origin time is also estimated. We do this using the `reverseTimeArrays` array. Reproductive number (or birth-rate) change-point times are the first in the array (see BDSKY code/documentation), which is why the first element is set to `true`.
+We also need to indicate to BDSKY that the reproductive number (or birth-rate) change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). Measuring the change-point time from the origin would mean that the change-point times won't be fixed at specific dates because the origin time is also estimated (the time between the origin and any given date will change as the MCMC chain samples the origin parameter). We do this using the `reverseTimeArrays` array. Reproductive number (or birth-rate) change-point times are the first in the array (see BDSKY code/documentation), which is why the first element is set to `true`.
 
 
 ## With TreeSlicer
@@ -60,9 +60,22 @@ With TreeSlicer we change `birthRateChangeTimes` to a TreeSlicer object, and dir
                           dates="1950 1960 1970 1980 1994"/>
 ``` 
 
-with an extra change-point date at the date of the most recent sample the result would be the identical. (TreeSlicer is smart enough to figure out that the last change-point date is the same as the most recent sampling date). 
+with an extra change-point date at the date of the most recent sample the result would be identical. (TreeSlicer is clever enough to figure out that the last change-point date is the same as the most recent sampling date). 
 
-> **TODO:** Make it possible to enter character dates in different formats, e.g. 24-Jun-2013 or 2013/01/05 (currently only fractional years are supported). 
+
+**Example XML:** [dengue4_bdsky_datestrings_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_fixeddates_treeslicer.xml)
+
+In the above example the change-point dates are set as years. It is straightforward enough when the scale of the epidemic is on years or seasons to set the change-point dates as for examples 2015, 2015.25, 2015.5 etc. However, for many acute epidemics events happen on the scale of days and the exact date needs to be set. It can be complicated and tedious to convert a date in a year to a fraction (you have to keep track of leap years and do the conversion in exactly the same way as BEAST2). It's easy enough to see that you are likely to introduce some errors if you have to do this for many different analyses. 
+
+This can be avoided by replacing the `dates` attribute of the `TreeSlicer` object with a `DateParser`,
+
+```xml
+<birthRateChangeTimes spec="TreeDateSlicer" id="ReTreeSlice" tree="@Tree">
+    <dates spec="DateParser" dates="01-Jan-1950 30-Jun-1960 23-Apr-1970 31-Dec-1980" format="dd-MMM-yyyy"/>
+</birthRateChangeTimes>
+```
+
+A `DateParser` object converts strings of dates to decimal dates, according to the provided format. In this case the date format is "dd-MMM-yyyy" which represents a 2-digit day, a 3-letter month abbreviation and a 4-digit year. The full documentation of all the placeholders that can be used in the format string is available at [https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html). When using a `DateParser` the `TreeSlicer` object can still be logged as before.
 
 ### So why use TreeSlicer?
 
