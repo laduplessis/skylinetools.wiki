@@ -13,7 +13,7 @@ Thanks to the similarities between the BDSKY and BDMM interfaces TreeSlicer work
 
 1. [Setting the sampling proportion (or sampling rate) to 0 before the first sample was collected, or during periods when no sampling effort was made](TreeSlicer%3A-Example-1).
 2. [Setting change-point times for a rate (e.g. reproductive rate or birth-rate) at equally spaced times between the tMRCA and the present](TreeSlicer%3A-Example-2). This avoids a situation where multiple change-point times are placed on the origin branch, which is unidentifiable and leads to bad mixing.
-3. [Specifying change-point times for rates as dates, instead of time from the present/origin](TreeDateSlicer%3A-Example-3). This makes it easier to estimate weekly/monthly/yearly rates or to fix change-point times to the dates of known events.
+3. [Specifying change-point times for rates as dates, instead of time from the present/origin](TreeSlicer%3A-Example-3). This makes it easier to estimate weekly/monthly/yearly rates or to fix change-point times to the dates of known events.
 4. [Estimating change-point times of rates as dates](TreeSlicer%3A-Example-4) (times of major transitions).
 5. [Estimating the same change-point _**dates**_ across multiple trees](TreeSlicer%3A-Example-5), with different most recent sampling dates (joint analysis).
 6. [Setting the same change-point _**dates**_ across multiple trees](TreeSlicer%3A-Example-6) with different most recent sampling dates (joint analysis).
