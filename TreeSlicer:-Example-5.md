@@ -9,7 +9,7 @@ This may be the case when analysisng an HIV epidemic with multiple co-circulatin
 
 ## Without TreeSlicer
 
-This may be possible without using TreeSlicer by making use of multiple `RPNCalculators` to transform the estimated date to a height on each of the trees. Since the trees do not generally all have the same most recent sample, a separate `RPNCalculator` is needed for each tree, which makes it very easy to introduce errors, especially when the data are modified in any way (since the most recent dates of each tree is now part of the model, and not restricted to the data). Because of BDSKY's idiosyncracy of requiring the change-point times to always include 0, each `RPNCalculators` would have to multiply by the vector (0,1) as well, in addition to performing a shift. 
+This may be possible without using TreeSlicer by making use of multiple `RPNCalculators` to transform the estimated date to a height on each of the trees. Since the trees do not generally all have the same most recent sample, a separate `RPNCalculator` is needed for each tree, which makes it very easy to introduce errors, especially when the data are modified in any way (since the most recent dates of each tree is now part of the model, and not restricted to the data). Because of BDSKY's idiosyncracy of requiring the change-point times to always include 0, each `RPNCalculator` would have to multiply by the vector (0,1) as well, in addition to performing a shift. 
 
 ## With TreeSlicer
 
@@ -32,7 +32,7 @@ Then change `birthRateChangeTimes` to a TreeSlicer object for both trees:
               becomeUninfectiousRate="@becomeUninfectiousRate" 
               samplingProportion="@samplingProportion.C1" 
               origin="@origin.C1">
-      <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice.C1" tree="@Tree.C1" dates="@reproductiveNumberChangeDate" type="dates"/>
+      <birthRateChangeTimes spec="TreeDateSlicer" id="ReTreeSlice.C1" tree="@Tree.C1" dates="@reproductiveNumberChangeDate"/>
       <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false"/>
 </distribution>
 
@@ -44,7 +44,7 @@ Then change `birthRateChangeTimes` to a TreeSlicer object for both trees:
               becomeUninfectiousRate="@becomeUninfectiousRate" 
               samplingProportion="@samplingProportion.C2" 
               origin="@origin.C2">
-      <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice.C2" tree="@Tree.C2" dates="@reproductiveNumberChangeDate" type="dates"/>
+      <birthRateChangeTimes spec="TreeDateSlicer" id="ReTreeSlice.C2" tree="@Tree.C2" dates="@reproductiveNumberChangeDate"/>
       <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false"/>
 </distribution>
 ```
