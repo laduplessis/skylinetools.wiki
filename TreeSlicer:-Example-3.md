@@ -63,7 +63,7 @@ With TreeDateSlicer we change `birthRateChangeTimes` to a `TreeDateSlicer` objec
 with an extra change-point date at the date of the most recent sample the result would be identical. (TreeDateSlicer is clever enough to figure out that the last change-point date is the same as the most recent sampling date). 
 
 
-**Example XML:** [dengue4_bdsky_datestrings_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_fixeddates_treeslicer.xml)
+**Example XML:** [dengue4_bdsky_datestrings_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_datestrings_treeslicer.xml)
 
 In the above example the change-point dates are set as years. It is straightforward enough when the scale of the epidemic is on years or seasons to set the change-point dates as for examples 2015, 2015.25, 2015.5 etc. However, for many acute epidemics events happen on the scale of days and the exact date needs to be set. It can be complicated and tedious to convert a date in a year to a fraction (you have to keep track of leap years and do the conversion in exactly the same way as BEAST2). It's easy enough to see that you are likely to introduce some errors if you have to do this for many different analyses. 
 
