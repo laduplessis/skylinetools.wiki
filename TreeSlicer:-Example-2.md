@@ -60,7 +60,7 @@ With TreeSlicer, we change `birthRateChangeTimes` to a TreeSlicer object, and ex
 
 We also need to indicate to BDSKY that the reproductive number (or birth-rate) change-point times should be reversed, meaning that change-point times are measured as time between the present and the change-point time (heights on the tree), instead of between the origin and the change-point time (default behaviour for BDSKY). We do this using the `reverseTimeArrays` array. Reproductive number (or birth-rate) change-point times are the first in the array (see BDSKY code/documentation), which is why the first element is set to `true`.
 
-If we had set `inclusive` to `true` in the TreeSlicer object, there would be a change-point time on the tMRCA, as below. Convergence is generally better when `inclusive` is set to `false` (and the tMRCA is part of the oldest slice).
+If we had set `inclusive` to `true` in the TreeSlicer object, there would be a change-point time on the tMRCA, as shown below. Convergence is generally better when `inclusive` is set to `false` (and the tMRCA is part of the oldest slice).
 
 ![Equidistant change-point times between the tMRCA and the present](images/ReEquidistantIncludeLast5.png)
 
