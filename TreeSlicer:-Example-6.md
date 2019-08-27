@@ -20,18 +20,18 @@ With TreeSlicer, we change `birthRateChangeTimes` of the first tree (the tree wi
 ```xml
 <!-- Treeprior of tree 1 -->
 <distribution id="BirthDeathSkySerial.C1" 
-              spec="beast.evolution.speciation.BirthDeathSkylineModel" 
-              tree="@Tree.C1"
-              reproductiveNumber="@reproductiveNumber.C1" 
-              becomeUninfectiousRate="@becomeUninfectiousRate" 
-              samplingProportion="@samplingProportion.C1" 
-              origin="@origin.C1">
-      <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice.C1" tree="@Tree.C1" dimension="3" stop="tmrca" includeLast="false"/>
-      <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false"/>
-</distribution>
+                                spec="beast.evolution.speciation.BirthDeathSkylineModel" 
+                                tree="@Tree.C1"
+                                reproductiveNumber="@reproductiveNumber.C1" 
+                                becomeUninfectiousRate="@becomeUninfectiousRate" 
+                                samplingProportion="@samplingProportion.C1" 
+                                origin="@origin.C1">
+                        <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice.C1" tree="@Tree.C1" dimension="3" to="tmrca" inclusive="false"/>
+                        <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false"/>
+                  </distribution>
 ```
 
-We add a `TreeSliceDateLogger` to the tracelog, to keep transform the change-point times to dates, and to log them to a file (loggin the dates to a file is not necessary, but is generally good practice and makes it easier to reconstruct the marginal posterior distribution at different timepoints). 
+We add a `TreeSliceDateLogger` to the tracelog, to transform the change-point times to dates (and log them for post-processing, logging the dates to a file is not necessary, but is generally good practice and makes it easier to reconstruct the marginal posterior distribution at different timepoints). 
 
 ```xml
 <log id="ReSliceDates.C1" spec="TreeSliceDateLogger" treeSlice="@ReTreeSlice.C1"/>
@@ -43,23 +43,23 @@ Next, we need to use these dates as input to the change-point times for the seco
 <function spec="Slice" id="ReSliceDates.C1.trim" arg="@ReSliceDates.C1" index="1" count="2"/>
 ```
 
-Now we can specify the change-point times of the second tree using a `TreeSlicer` object with a dates input, and use the output of the above `Slice` as input.
+Now we can specify the change-point times of the second tree using a `TreeDateSlicer`, and use the output of the above `Slice`, which contains the change-point _dates_ of the first tree, as input dates.
 
 ```xml
 <!-- Treeprior of tree 2 -->
 <distribution id="BirthDeathSkySerial.C2" 
-              spec="beast.evolution.speciation.BirthDeathSkylineModel" 
-              tree="@Tree.C2"
-              reproductiveNumber="@reproductiveNumber.C2" 
-              becomeUninfectiousRate="@becomeUninfectiousRate" 
-              samplingProportion="@samplingProportion.C2" 
-              origin="@origin.C2">
-      <birthRateChangeTimes spec="TreeSlicer" id="ReTreeSlice.C2" tree="@Tree.C2" dates="@ReSliceDates.C1.trim" type="dates"/>
-      <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false"/>
-</distribution>
+                                spec="beast.evolution.speciation.BirthDeathSkylineModel" 
+                                tree="@Tree.C2"
+                                reproductiveNumber="@reproductiveNumber.C2" 
+                                becomeUninfectiousRate="@becomeUninfectiousRate" 
+                                samplingProportion="@samplingProportion.C2" 
+                                origin="@origin.C2">
+                        <birthRateChangeTimes spec="TreeDateSlicer" id="ReTreeSlice.C2" tree="@Tree.C2" dates="@ReSliceDates.C1.trim"/>
+                        <reverseTimeArrays spec="beast.core.parameter.BooleanParameter" value="true false false false false"/>
+                  </distribution>
 ``` 
 
-We can also log the change-point dates of the second tree as a sanity check, to make sure that both trees have the same change-point dates at every step of the MCMC algorithm.
+We can also log the change-point dates of the second tree as a sanity check, to make sure that both trees have the same change-point dates at every step of the MCMC algorithm. (**Note:** the most recent date logged for each tree will be the most recent _sampling date_ of each tree, and not the first change-point time, and so will be different between the two trees).
 
 ```xml
 <log id="ReSliceDates.C2" spec="TreeSliceDateLogger" treeSlice="@ReTreeSlice.C2"/>
