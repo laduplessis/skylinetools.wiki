@@ -40,18 +40,19 @@ To actually set the first element of the sampling proportion to 0, we set its in
 <parameter id="samplingProportion" name="stateNode" lower="0.0" upper="1.0">0 0.01</parameter>
 ```
 
-There is one problem left. The prior probability is evaluated at the value of every element in the sampling proportion parameter vector. This is usually not an issue (although it is somewhat inelegant to add a prior density on a fixed parameter, it doesn't affect the result of the MCMC analysis), but many distributions are not defined at 0. To get around this we can use `beast.core.util.Slice` or `ExcludablePrior` (can be found in `multitypetree.distributions` or `beast.math.distributions`). I prefer to use `Slice`, since it is part of the BEAST2 core and it involves less typing when the parameter changes through time. First declare the slice somewhere in the XML file (not inside the MCMC object):
+There is one problem left. The prior probability is evaluated at the value of every element in the sampling proportion parameter vector. This is usually not an issue (although it is somewhat inelegant to add a prior density on a parameter that is not sampled, it doesn't affect the result of the MCMC analysis), but many distributions are not defined at 0. To get around this we can use `beast.core.util.Slice` or `ExcludablePrior` (can be found in `multitypetree.distributions` or `beast.math.distributions`). I prefer to use `Slice`, since it is part of the BEAST2 core and it involves less typing when the parameter changes through time. First declare the slice somewhere in the XML file (not inside the MCMC object):
 
 ```xml
 <function spec="beast.core.util.Slice" id="samplingProportionSlice" arg="@samplingProportion" index="1" count="1"/> 
 ```
 
-This tells BEAST2 to select 1 element from `samplingProportion`, starting at element 1 (`Slice` starts numbering at 0). Then, when defining the prior, simply make it point to the slice and not the complete sampling proportion: 
+This tells BEAST2 to select one element from `samplingProportion`, starting at element 1 (`Slice` starts numbering at 0). Then, when defining the prior, simply make it point to the slice and not the complete sampling proportion: 
 
 ```xml
 <prior id="samplingProportionPrior" name="distribution" x="@samplingProportionSlice">                  
 ```
 
+**Example XML file:** `examples/treeslicer/comparison/dengue4_bdsky_equidistant5.xml`
 
 ## With TreeSlicer
 
