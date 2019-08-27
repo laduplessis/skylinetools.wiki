@@ -52,8 +52,6 @@ This tells BEAST2 to select one element from `samplingProportion`, starting at e
 <prior id="samplingProportionPrior" name="distribution" x="@samplingProportionSlice">                  
 ```
 
-**Example XML file:** `examples/treeslicer/comparison/dengue4_bdsky_equidistant5.xml`
-
 ## With TreeSlicer
 
 **Example XML:** [dengue4_bdsky_equidistant5_treeslicer.xml](../blob/master/examples/treeslicer/dengue4_bdsky_equidistant5_treeslicer.xml)
