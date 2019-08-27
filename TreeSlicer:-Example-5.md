@@ -21,7 +21,7 @@ With TreeSlicer it is possible to directly estimate the change-point time as a d
 <parameter id="reproductiveNumberChangeDate" name="stateNode" value="1978"/>
 ```
 
-Then change `birthRateChangeTimes` to a TreeSlicer object for both trees: 
+Then change `birthRateChangeTimes` to a TreeDateSlicer object for both trees: 
 
 ```xml
 <!-- Treeprior on tree 1 -->
